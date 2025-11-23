@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON FIZZ | Hyper-Hydration</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#ccff00',
+                        void: '#050505',
+                        accent: '#6b21a8'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    screens: {
+                        '3xl': '1800px', // Extra large screens
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader-screen" id="loader">
+        <h1 class="font-display text-5xl text-neon tracking-widest">NEON FIZZ</h1>
+        <div class="text-xs text-gray-500 mt-3 font-mono tracking-wider" id="loading-text">INITIALIZING ASSETS...</div>
+        <div class="loading-bar"><div class="loading-progress" id="progress-bar"></div></div>
+        <div class="text-red-500 text-xs font-mono mt-2 hidden" id="error-msg">Signal Lost. Using Simulation.</div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="webgl-container"></div>
+
+    <!-- Marketing Content -->
+    <main class="content-layer">
+        
+        <!-- SECTION 1: HERO -->
+        <section class="section justify-center text-center">
+            <div class="w-full max-w-[90vw]">
+                <p class="text-neon font-mono text-sm tracking-[0.5em] mb-6 opacity-0 intro-anim">LIMITED EDITION // VER 2.0</p>
+                <!-- Massive Responsive Text -->
+                <h1 class="font-display text-[5rem] md:text-[9rem] lg:text-[11rem] xl:text-[13rem] uppercase font-bold tracking-tighter mix-blend-difference intro-anim opacity-0 text-white leading-none">
+                    <span class="block">Taste the</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon via-yellow-200 to-green-400">Voltage</span>
+                </h1>
+                <div class="mt-12 intro-anim opacity-0">
+                    <p class="text-gray-400 max-w-lg mx-auto mb-10 font-light text-lg leading-relaxed tracking-wide">
+                        The first hyper-caffeinated beverage designed for the digital athlete. <br class="hidden md:block">Zero lag. 100% uptime. Pure kinetic energy.
+                    </p>
+                    <div class="flex justify-center gap-6">
+                        <button class="btn-hover-effect bg-neon text-black font-display font-bold uppercase tracking-widest px-10 py-4 hover:bg-white">Pre-Order Bundle</button>
+                        <button class="btn-hover-effect border border-white/20 text-white font-display uppercase tracking-widest px-10 py-4 hover:border-white hover:bg-white/5">Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INGREDIENTS (Text Left) -->
+        <section class="section relative">
+            <!-- Container is wider on PC to push text far left -->
+            <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 md:grid-cols-2 items-center">
+                
+                <!-- Content Column -->
+                <div class="glass-card gs-reveal-left opacity-0 transform translate-y-10 border-l-4 border-l-neon">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-2 h-2 bg-neon rounded-full animate-pulse shadow-[0_0_10px_#ccff00]"></div>
+                        <span class="text-xs font-mono text-neon tracking-widest">SYSTEM OPTIMIZATION</span>
+                    </div>
+                    
+                    <h2 class="font-display text-5xl md:text-7xl lg:text-8xl mb-8">LIQUID <br><span class="text-gray-600">COOLING</span></h2>
+                    
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-md">
+                        Infused with cryogenic lime extract and synthetic electrolytes. It doesn't just hydrate; it lowers your core operating temperature during peak performance.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 font-mono text-sm text-gray-400 border-t border-white/10 pt-8">
+                        <div>
+                            <div class="text-white text-xl font-bold">2000mg</div>
+                            <div class="text-xs opacity-60">TAURINE MATRIX</div>
+                        </div>
+                        <div>
+                            <div class="text-white text-xl font-bold">0g</div>
+                            <div class="text-xs opacity-60">SUGAR CONTENT</div>
+                        </div>
+                        <div>
+                            <div class="text-white text-xl font-bold">300mg</div>
+                            <div class="text-xs opacity-60">SYNTH-CAFFEINE</div>
+                        </div>
+                        <div>
+                            <div class="text-white text-xl font-bold">pH 7.4</div>
+                            <div class="text-xs opacity-60">OPTIMIZED BALANCE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty column for 3D model -->
+                <div></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DESIGN (Text Right) -->
+        <section class="section relative">
+            <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 md:grid-cols-2 items-center">
+                <!-- Empty column for 3D model -->
+                <div class="hidden md:block"></div> 
+
+                <!-- Content Column -->
+                <div class="glass-card ml-auto gs-reveal-right opacity-0 transform translate-y-10 text-right">
+                    <h2 class="font-display text-5xl md:text-7xl lg:text-8xl mb-8">AEROSPACE <br><span class="text-outline">GRADE</span></h2>
+                    
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8 ml-auto max-w-md">
+                        Housed in a matte-finish aluminum chassis with tactile grip coating. Engineered for maximum grip during high-intensity sessions.
+                    </p>
+
+                    <div class="flex flex-col items-end gap-4">
+                        <div class="flex items-center gap-4 text-sm font-mono text-gray-400">
+                            <span>ALUMINUM 6061</span>
+                            <div class="w-16 h-[1px] bg-gray-600"></div>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm font-mono text-gray-400">
+                            <span>MATTE COATING</span>
+                            <div class="w-16 h-[1px] bg-gray-600"></div>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm font-mono text-neon">
+                            <span>RECYCLABLE</span>
+                            <div class="w-16 h-[1px] bg-neon"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CTA -->
+        <section class="section justify-center text-center">
+            <div class="z-20 relative">
+                <!-- Decorative background ring -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-white/5 rounded-full animate-pulse"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-white/5 rounded-full"></div>
+
+                <h2 class="font-display text-[4rem] md:text-[8rem] lg:text-[10rem] leading-none mb-10 gs-scale opacity-0 text-white">
+                    SYSTEM <span class="text-neon block md:inline">READY?</span>
+                </h2>
+                <button class="group relative inline-flex items-center justify-center px-16 py-8 overflow-hidden font-display font-bold text-white transition-all duration-300 bg-transparent border border-neon hover:bg-neon hover:text-black">
+                    <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-neon rounded-full group-hover:w-96 group-hover:h-96 opacity-10"></span>
+                    <span class="relative text-3xl tracking-widest">INITIATE SEQUENCE</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="main.js" type="module">
+
+    </script>
+</body>
+</html>
+
+
